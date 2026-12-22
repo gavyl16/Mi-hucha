@@ -1,5 +1,5 @@
 // Red primero para recibir las mejoras; la copia guardada solo se usa sin conexión.
-const CACHE="mi-hucha-cecba16962",ARCHIVOS=["./","manifest.webmanifest","icono-192.png","icono-512.png"];
+const CACHE="mi-hucha-c24d230fb5",ARCHIVOS=["./","manifest.webmanifest","icono-192.png","icono-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARCHIVOS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
