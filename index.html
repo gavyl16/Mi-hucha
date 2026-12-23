@@ -301,6 +301,9 @@ nav button[aria-pressed=true]{background:#3ef08f1c;box-shadow:none;border-color:
 [data-fondo=violeta]{--f:radial-gradient(110% 70% at 80% 0%,#b05cffb3,transparent 60%),radial-gradient(100% 60% at 0% 45%,#ff4fa766,transparent 60%),#12082a}
 [data-fondo=noche]{--f:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 55%,#fff,transparent),radial-gradient(1px 1px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 55% 40%,#fff,transparent),linear-gradient(200deg,#1b2a63,#070b1f 55%,#010208)}
 [data-fondo=grafito]{--f:linear-gradient(160deg,#3a4248,#171b1f 45%,#08090b)}
+[data-fondo=carretera]{--f:linear-gradient(180deg,#0000 0,#00000040),linear-gradient(#030c0773,#030c0773),url(fondos/carretera.jpg) center 60%/cover no-repeat,#030c07}
+[data-fondo=lago]{--f:linear-gradient(180deg,#0000 0,#00000040),linear-gradient(#030c0773,#030c0773),url(fondos/lago.jpg) center/cover no-repeat,#030c07}
+[data-fondo=niebla]{--f:linear-gradient(180deg,#0000 0,#00000040),linear-gradient(#030c0773,#030c0773),url(fondos/niebla.jpg) center 40%/cover no-repeat,#030c07}
 [data-fondo=montanas]{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 130L80 30l60 62 85-90 90 118 40-36 45 40v176H0z' fill='%232a6b63'/%3E%3Cpath d='M0 200l95-105 70 70 70-86 90 104 75-62v179H0z' fill='%23124536'/%3E%3Cpath d='M0 250l70-52 90 44 95-70 145 80v48H0z' fill='%2306170f'/%3E%3C/svg%3E") center bottom/100% 46% no-repeat,radial-gradient(circle at 72% 52%,#ffe3b0 0 4.5%,#ffe3b000 5%),linear-gradient(180deg,#0b2a4a,#2f8f8a 45%,#f2b880 62%,#06170f 80%)}
 body{background:#030c07;isolation:isolate}
 body::before{content:"";position:fixed;inset:0;z-index:-1;width:auto;height:auto;border-radius:0;top:0;right:0;background:var(--f);animation:aparece .5s ease}
@@ -354,7 +357,7 @@ body.bloqueada>:not(#bloqueo):not(#toast){visibility:hidden}
 .ficha p{color:var(--suave);font-size:.86rem;overflow-wrap:anywhere}
 .avatar{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 10px;border-radius:50%;font-size:2.4rem;font-weight:800;color:#022012;background:radial-gradient(circle at 32% 28%,#d6ffe6,#3ef08f 45%,#0f7a44);box-shadow:0 14px 30px #0007,inset 0 -6px 12px #0004}
 .fondos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (min-width:760px){.fondos{grid-template-columns:repeat(8,1fr)}}
+@media (min-width:760px){.fondos{grid-template-columns:repeat(6,1fr)}}
 .fondos button{display:grid;gap:6px;padding:0;border:0;background:none;font-size:.72rem;font-weight:700;color:var(--suave)}
 .fondos i{display:block;aspect-ratio:3/4;border-radius:14px;background:var(--f);border:2px solid #ffffff2b;box-shadow:0 8px 18px #0007;transition:transform .25s}
 .fondos button[aria-pressed=true]{color:var(--cian)}
@@ -523,10 +526,10 @@ function migrar(){
 }
 /* Sesión, acceso y bloqueo */
 const APP_URL="https://mi-hucha-three.vercel.app/";
-const FONDOS={bosque:"Bosque",aurora:"Aurora",montanas:"Montañas",oceano:"Océano",ocaso:"Ocaso",violeta:"Violeta",noche:"Noche",grafito:"Grafito"};
+const FONDOS={carretera:"Carretera",lago:"Lago",niebla:"Niebla",bosque:"Bosque",aurora:"Aurora",montanas:"Montañas",oceano:"Océano",ocaso:"Ocaso",violeta:"Violeta",noche:"Noche",grafito:"Grafito"};
 const LOGO=`<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="url(#lf)"/><ellipse cx="32" cy="50" rx="18" ry="6.5" fill="#0c6b3f"/><ellipse cx="32" cy="46" rx="18" ry="6.5" fill="url(#lm)"/><ellipse cx="32" cy="46" rx="11" ry="3.4" fill="none" stroke="#0c6b3f" stroke-width="1.4"/><path d="M32 46V27" stroke="#3ef08f" stroke-width="3.6" stroke-linecap="round"/><path d="M31 31C20 33 14 26 14 17c10-1 18 4 17 14z" fill="url(#lm)"/><path d="M33 26c0-10 7-16 18-15 0 10-7 17-18 15z" fill="#3ef08f"/></svg>`;
 function ponerFondo(f){
-  const k=Object.hasOwn(FONDOS,f)?f:"bosque";
+  const k=Object.hasOwn(FONDOS,f)?f:"carretera";
   document.body.dataset.fondo=k;
   try{localStorage.setItem("hucha-fondo",k)}catch(e){}
 }
@@ -716,7 +719,7 @@ function perfil(){
   ${boton("csv","📊","Descargar para Excel","Todos los movimientos (.csv)")}
   ${boton("copia","💾","Guardar copia","Archivo con apuntes y objetivos")}
   <label class="opcion"><i>📂</i><span>Restaurar copia<small>Añade los apuntes de un archivo</small></span><b>›</b><input type="file" id="restaurar" accept=".json,application/json,*/*" hidden></label>
-  </section></div><p class="version">Brote · versión 2.0</p></div>`;
+  </section></div><p class="version">Brote · versión 2.1</p></div>`;
 }
 function guardarArchivo(nombre,mime,datos){
   if(window.Android)return window.Android.guardar(nombre,mime,datos);
